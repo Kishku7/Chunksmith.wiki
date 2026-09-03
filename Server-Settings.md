@@ -57,6 +57,23 @@ get a chance to see it. Dropping a chunk the instant it is generated silently br
 These four **do not exist on the plugin**, and `/cs settle` is hidden there rather than
 answering with a value it cannot honour.
 
+## World-enter pregen -- **mod only, single-player**
+
+Pre-generates a single-player world on entry, behind a progress screen, before handing you
+control. Full page: **[World-enter pregen](World-Enter-Pregen)**.
+
+MC 26+ on Fabric and NeoForge. A dedicated server has no world-entry moment, so these keys
+are accepted and ignored there, and the plugin does not have them at all.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `worldEnterPregen` | `true` | | On by default. Off means worlds open the way they always did. |
+| `worldEnterPregenRadius` | `4096` | 128 - 32768 | How far out to generate, in blocks. |
+
+**A world that finishes is never pre-generated again** -- the completion is recorded beside
+the world data. Leaving early with **Enter World Now** records nothing, so that world simply
+continues next time; raising the radius asks for more and starts it again.
+
 ## LOD
 
 | Setting | `config.yml` | Default | Notes |
@@ -135,5 +152,11 @@ the backchannel lives at a different address from the game port. Then name it he
 
 Binding to `0.0.0.0` does not remove the need for the third one. The socket then listens
 everywhere, and the client still has to be told where to look.
+
+**Hostnames with an underscore** (`myserver_minecraft.example.com`) are accepted. They are
+not legal in a strict hostname, but DNS allows them and real hosts use them, so Chunksmith
+takes the name and resolves it for you rather than refusing it. The log says when it has
+done so. Before 3.17.0 such a name was rejected outright -- the key silently reset to empty
+and LOD downloads failed with no fallback (mod_support #26).
 
 Set either address key to `none` to clear it.

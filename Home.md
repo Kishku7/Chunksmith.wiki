@@ -23,6 +23,8 @@ thing they control does not exist on a Bukkit server. That is written down in fu
 - **[Server settings](Server-Settings)** -- every key, its default, its range, and what it
   actually does.
 - **[Client LOD settings](Client-LOD-Settings)** -- the two settings on the player's side.
+- **[World-enter pregen](World-Enter-Pregen)** -- your single-player world pre-generates itself
+  before you start playing it, with a progress screen and a button to go in early. On by default.
 - **[Commands](Commands)** -- `/cs` and `/cslod`, and **which of them you can use** in
   single-player, on your own server, or on somebody else's.
 - **[Supported renderers](Supported-Renderers)** -- Distant Horizons, voxy, and the voxy forks;

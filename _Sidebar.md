@@ -4,6 +4,7 @@
 - **[Configuration](Configuration)**
   - [Server settings](Server-Settings)
   - [Client LOD settings](Client-LOD-Settings)
+- **[World-enter pregen](World-Enter-Pregen)**
 - **[Commands](Commands)**
 - **[Supported renderers](Supported-Renderers)**
 - **[How to](How-To)**
