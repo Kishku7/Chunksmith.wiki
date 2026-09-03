@@ -183,6 +183,17 @@ them, so Chunksmith takes the name and resolves it for you rather than refusing 
 says when it has done so. Before 3.17.0 such a name was rejected outright -- the key silently
 reset to empty and LOD downloads failed with no fallback (mod_support #26).
 
+**Quote an IPv6 address when you use `/cs set`.** Minecraft's command parser reads an unquoted
+argument as a bare word and stops at the first colon, so `/cs set lodBackchannelHost 2001:db8::1`
+fails with *"Expected whitespace to end one argument"* before Chunksmith ever sees it. Wrap it:
+
+```
+/cs set lodBackchannelHost "2001:db8::1"
+/cs set lodBackchannelBindAddress "::"
+```
+
+Editing `config.json` by hand needs no quoting -- this is a command-line rule, not a value rule.
+
 **A refused value is refused, not silently corrected.** `/cs set` tells you it would not take
 it and changes nothing. If you edit the config file by hand instead, a bad value reads back as
 empty -- so the key you meant to set is visibly still unset when you go looking, rather than
