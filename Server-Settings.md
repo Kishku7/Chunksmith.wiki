@@ -153,10 +153,39 @@ the backchannel lives at a different address from the game port. Then name it he
 Binding to `0.0.0.0` does not remove the need for the third one. The socket then listens
 everywhere, and the client still has to be told where to look.
 
-**Hostnames with an underscore** (`myserver_minecraft.example.com`) are accepted. They are
-not legal in a strict hostname, but DNS allows them and real hosts use them, so Chunksmith
-takes the name and resolves it for you rather than refusing it. The log says when it has
-done so. Before 3.17.0 such a name was rejected outright -- the key silently reset to empty
-and LOD downloads failed with no fallback (mod_support #26).
+### `0.0.0.0` belongs in one of these keys and not the other
+
+`0.0.0.0` (and IPv6 `::`) means **every interface on this machine**.
+
+- In **`lodBackchannelBindAddress`** that is exactly right, and often what you want behind a
+  proxy: listen everywhere.
+- In **`lodBackchannelHost`** it is meaningless and is **refused**. A client told to connect
+  to `0.0.0.0` has been told nothing. If you want each client to use the address it already
+  connected on, leave the key **empty** -- that is what empty means. A wildcard is not a
+  shorthand for it.
+
+### What these keys accept
+
+| | |
+|---|---|
+| Accepted | `lod.example.net`, `my-server.example.net`, `192.168.1.10`, `[::1]`, `2001:db8::1` |
+| Accepted | **underscores** -- `myserver_minecraft.example.com`, `_minecraft._tcp.example.com` |
+| Accepted | a trailing dot on a fully-qualified name -- `example.com.` |
+| Accepted | a name starting with a digit -- `1host.example.com` |
+| Refused | an impossible address -- `256.1.1.1`, `1.1.1.999` |
+| Refused | a dotted number that is not an address -- `1.2.3`, `1.2.3.4.5` |
+| Refused | a leading-zero octet -- `010.1.1.1` (octal to some resolvers, decimal to others) |
+| Refused | a name ending in digits -- `example.123` (reserved so a name is never mistaken for an address) |
+| Refused | a URL or a port -- `http://lod.example.net`, `lod.example.net:25566` |
+
+**Underscores** are not legal in a strict hostname, but DNS allows them and real hosts use
+them, so Chunksmith takes the name and resolves it for you rather than refusing it. The log
+says when it has done so. Before 3.17.0 such a name was rejected outright -- the key silently
+reset to empty and LOD downloads failed with no fallback (mod_support #26).
+
+**A refused value is refused, not silently corrected.** `/cs set` tells you it would not take
+it and changes nothing. If you edit the config file by hand instead, a bad value reads back as
+empty -- so the key you meant to set is visibly still unset when you go looking, rather than
+holding an address that can never work.
 
 Set either address key to `none` to clear it.
