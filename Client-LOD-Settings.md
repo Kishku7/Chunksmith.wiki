@@ -3,7 +3,12 @@
 File: **`config/chunksmith-lod.properties`**, on the player's machine, written with
 defaults and comments the first time you join a Chunksmith server.
 
-This file only exists on a client. A dedicated server never touches it.
+This file only exists on a **client**. A dedicated server never touches it, and there is no server
+setting that corresponds to either of these -- they are yours, not the operator's.
+
+Both apply in **single-player and multiplayer**, for different reasons. In single-player the client
+half is what hands your own renderer its data; in multiplayer it also governs the download from the
+server. See [Commands](Commands#cslod----your-own-client) for which commands are yours to use where.
 
 Both settings are also reachable with **`/cslod set <name> <value>`**, which applies the
 value to the running game and saves the file.

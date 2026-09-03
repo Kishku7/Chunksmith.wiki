@@ -93,7 +93,10 @@ up first.** Trim deletes.
    present.
 3. The terrain reaches the renderer as it is generated.
 
-If nothing appears, `/cslod status` says whether a renderer was detected at all.
+If nothing appears, `/cslod status` says whether a renderer was detected at all. If it was not, check
+[Supported renderers](Supported-Renderers) -- the commonest causes are a renderer that has no build
+for your loader and Minecraft version, and voxy refusing to load because its exact Sodium pin is not
+met.
 
 ## Get LOD working -- multiplayer
 

@@ -5,6 +5,7 @@
   - [Server settings](Server-Settings)
   - [Client LOD settings](Client-LOD-Settings)
 - **[Commands](Commands)**
+- **[Supported renderers](Supported-Renderers)**
 - **[How to](How-To)**
 - **[Plugin vs mod](Plugin-vs-Mod)**
 

@@ -23,7 +23,10 @@ thing they control does not exist on a Bukkit server. That is written down in fu
 - **[Server settings](Server-Settings)** -- every key, its default, its range, and what it
   actually does.
 - **[Client LOD settings](Client-LOD-Settings)** -- the two settings on the player's side.
-- **[Commands](Commands)** -- `/cs` and `/cslod`.
+- **[Commands](Commands)** -- `/cs` and `/cslod`, and **which of them you can use** in
+  single-player, on your own server, or on somebody else's.
+- **[Supported renderers](Supported-Renderers)** -- Distant Horizons, voxy, and the voxy forks;
+  what works on which loader, what conflicts, and how to get another one supported.
 - **[How to](How-To)** -- pregenerate an area, trim a world, get LOD working in
   multiplayer, and what to do when it does not.
 
