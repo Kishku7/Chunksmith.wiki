@@ -8,6 +8,16 @@ screen, and hands it to you when it is done -- or the moment you ask for it, whi
 The point is that the world stops moving while you wait. Nothing ages, nothing wanders off, nothing
 starves, and no night passes. You come back to the world you left.
 
+**That includes you.** You are held in place for the run, and released the moment it finishes or you
+press **Enter World Now**.
+
+> This is worth spelling out because Minecraft normally does the opposite. A tick freeze deliberately
+> exempts *players* -- it is how an operator can walk around a world they have stopped with
+> `/tick freeze` -- so before 3.17.2 you were the one thing in the world still running. You could
+> drift, take fall damage, drown, and go hungry across an eighty-minute run, and because the screen
+> also showed the live world behind it, watching yourself move looked exactly like the freeze had
+> failed. It had not; you were simply the exception. Both halves of that are fixed.
+
 > **Mod only, single-player only, MC 26+ (Fabric and NeoForge).** A dedicated server has no
 > world-entry moment and nobody to show a screen to, so this does not apply there -- see
 > [Plugin vs mod](Plugin-vs-Mod). Older Minecraft versions cannot freeze the world the same way and
@@ -17,7 +27,7 @@ starves, and no night passes. You come back to the world you left.
 
 ## What you see
 
-A screen with the world behind it, showing:
+A full screen -- the world is deliberately not shown behind it -- with:
 
 - a bar filling towards your configured radius,
 - the percentage and the number of chunks generated so far,
