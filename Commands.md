@@ -86,7 +86,7 @@ it changes nothing outside your own machine.
 | `/cslod status` | What LOD your client has and can use: which renderer was detected, and on a server, the backchannel port and whether a store is available | Always the first thing to run when LOD is not appearing |
 | `/cslod set <name> <value>` | The two client settings -- see [Client LOD settings](Client-LOD-Settings) | |
 | `/cslod inject` | Replay the whole store into voxy now | You pregenerated before installing voxy, or your renderer lost its data |
-| `/cslod dhpush` | The Distant Horizons equivalent | Same, for DH |
+| `/cslod dhpush` | The Distant Horizons equivalent | Same, for DH. Run it on your **client** -- at a server console it addresses the server's own DH, which no player reads |
 | `/cslod token` | Show the backchannel credential state | Multiplayer, when downloads are failing |
 
 **In single-player, `/cslod inject` is the one to know.** Pregenerate a world with nothing but

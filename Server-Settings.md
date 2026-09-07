@@ -11,6 +11,12 @@ mod spelling on both platforms). A change applies immediately and rewrites the f
 Settings marked **mod only** do not exist on the plugin, and the reason is on
 [Plugin vs mod](Plugin-vs-Mod) -- it is never an oversight.
 
+> **Before you tune anything: do not install Distant Horizons on the server.** Chunksmith sends LOD
+> to clients itself and the player's own DH renders it, so a server-side DH is not part of that path.
+> It competes with pregeneration for the same CPU, duplicates the distribution, and fills the console
+> with DH's `[SharedApi] No DH level provided ...` warning during `/cslod dhpush`. Clients only --
+> see [Supported renderers](Supported-Renderers#do-not-run-distant-horizons-on-the-server).
+
 ---
 
 ## General

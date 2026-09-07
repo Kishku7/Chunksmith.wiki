@@ -115,10 +115,28 @@ The reason is the same in all three cases: **two writers, one renderer database,
 You get the data downloaded twice, ingested twice, and a real risk of racing voxy's internal id
 allocation. Pick one.
 
-**Distant Horizons is never a conflict** -- it is a renderer Chunksmith feeds. One caution though: if
-you run DH *server-side* with its own Distant Generation enabled, it will also push LODs to every DH
-client. That is duplicated effort rather than breakage, but if Chunksmith is doing the distribution
-there is no reason to run DH server-side as well.
+**Distant Horizons is never a conflict** -- it is a renderer Chunksmith feeds. On a *client*,
+install it. On a *server*, do not.
+
+### Do not run Distant Horizons on the server
+
+**Strongly recommended: install Distant Horizons on clients only.** Chunksmith is what carries LOD
+from the server to a player; the player's own DH is what renders it. A DH sitting on the server is
+not a step in that path, and it costs you three things:
+
+- **Generation speed.** With its own Distant Generation enabled, DH generates distant terrain
+  server-side in competition with Chunksmith's pregeneration -- two things doing world generation
+  on the same box, one of which nobody is waiting on.
+- **Duplicated distribution.** DH will also push LODs to every DH client, on top of what Chunksmith
+  is already sending them. Duplicated effort rather than breakage, but there is no reason for it.
+- **A console you cannot read.** `/cslod dhpush` typed at a server console addresses the *server's*
+  DH, not any player's, and on a server-side DH with no level loaded it prints DH's own
+  `[SharedApi] No DH level provided by the ... ServerLevelWrapper` warning over and over, burying
+  the progress lines you were watching for. This is a real report -- mod_support #27 -- and removing
+  DH from the server was the whole fix.
+
+Nothing breaks if you leave it installed. It just costs you generation speed and log noise to no
+purpose. `/cslod dhpush` is a **client** command; see [Commands](Commands).
 
 ---
 
