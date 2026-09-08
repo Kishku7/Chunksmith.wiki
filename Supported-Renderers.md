@@ -118,11 +118,18 @@ allocation. Pick one.
 **Distant Horizons is never a conflict** -- it is a renderer Chunksmith feeds. On a *client*,
 install it. On a *server*, do not.
 
-### Do not run Distant Horizons on the server
+### Do not run a renderer on the server
 
-**Strongly recommended: install Distant Horizons on clients only.** Chunksmith is what carries LOD
-from the server to a player; the player's own DH is what renders it. A DH sitting on the server is
-not a step in that path, and it costs you three things:
+**Strongly recommended: install renderers on clients only.** Chunksmith is what carries LOD from the
+server to a player; the player's own renderer is what draws it. From **3.18.1 the server says so
+itself** -- a Distant Horizons, Voxy or neo-voxy found on a dedicated server prints a red ERROR
+banner at startup. Chunksmith still runs normally; the banner reports a misconfiguration, not a
+fault.
+
+**Voxy and neo-voxy have no server half at all**, so there is no setup in which either belongs on a
+server. Distant Horizons is the interesting case, because it *does* have one -- and it still should
+not be there. A DH sitting on the server is not a step in the path that reaches your players, and it
+costs you three things:
 
 - **Generation speed.** With its own Distant Generation enabled, DH generates distant terrain
   server-side in competition with Chunksmith's pregeneration -- two things doing world generation
@@ -135,8 +142,15 @@ not a step in that path, and it costs you three things:
   the progress lines you were watching for. This is a real report -- mod_support #27 -- and removing
   DH from the server was the whole fix.
 
-Nothing breaks if you leave it installed. It just costs you generation speed and log noise to no
-purpose. `/cslod dhpush` is a **client** command; see [Commands](Commands).
+Nothing breaks if you leave it installed -- Chunksmith keeps running and the ERROR banner says so
+in as many words, because red otherwise reads as a crash. It just costs you generation speed and log
+noise to no purpose. `/cslod dhpush` is a **client** command; see [Commands](Commands).
+
+One caveat found while testing this: **Distant Horizons and Sodium together on a dedicated server
+stop it starting at all.** DH's server entrypoint calls a native file dialog while checking mod
+compatibility, and `org.lwjgl.util.tinyfd.TinyFileDialogs` does not exist on a server, so the server
+dies with a `NoClassDefFoundError` before any mod finishes loading. DH alone on a server boots
+normally. Another reason renderers belong on clients.
 
 ---
 

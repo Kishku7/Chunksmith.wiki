@@ -104,10 +104,10 @@ The server generates the LOD store; clients download it over a **backchannel**, 
 HTTP listener on a second port.
 
 **On the server:** run Chunksmith (mod or plugin, both serve LOD from 3.15.0) and
-pregenerate. The startup log names the backchannel port. **Do not install Distant Horizons
-here** -- the server does not render anything, and DH server-side only competes with
-pregeneration and fills the console with warnings. Renderers belong on clients; see
-[Supported renderers](Supported-Renderers#do-not-run-distant-horizons-on-the-server).
+pregenerate. The startup log names the backchannel port. **Do not install a renderer
+here** -- not Distant Horizons, not Voxy. The server draws nothing; one here only competes
+with pregeneration. From 3.18.1 the server prints a red ERROR banner if it finds one. See
+[Supported renderers](Supported-Renderers#do-not-run-a-renderer-on-the-server).
 
 **On the client:** Chunksmith plus a renderer. Join. The server advertises the port, the
 client fetches what is in range and hands it to the renderer.
@@ -150,11 +150,12 @@ that maps extra ports onto a different IP -- name it:
 the game connection when the backchannel fails. The plugin does not, so a blocked port
 means nothing arrives at all. See [Plugin vs mod](Plugin-vs-Mod).
 
-**6. Is Distant Horizons installed on the server?** Take it off. It is not part of the path
-that gets LOD to a player, and it makes the diagnosis harder: `/cslod dhpush` at the console
-then talks to the *server's* DH instead of anybody's client, and buries the log in
-`[SharedApi] No DH level provided ...`. Renderers go on clients only --
-[Supported renderers](Supported-Renderers#do-not-run-distant-horizons-on-the-server).
+**6. Is a renderer installed on the server?** Take it off. From 3.18.1 the server tells you
+so in red at startup, so check the top of the log. A renderer is not part of the path that
+gets LOD to a player, and a server-side Distant Horizons makes the diagnosis harder besides:
+`/cslod dhpush` at the console then talks to the *server's* DH instead of anybody's client,
+and buries the log in `[SharedApi] No DH level provided ...`. Renderers go on clients only --
+[Supported renderers](Supported-Renderers#do-not-run-a-renderer-on-the-server).
 
 ## Players see terrain nearby but nothing far away
 
