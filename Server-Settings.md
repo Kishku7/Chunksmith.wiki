@@ -15,7 +15,7 @@ Settings marked **mod only** do not exist on the plugin, and the reason is on
 > clients itself and the player's own renderer draws it, so one here is not part of that path. It
 > competes with pregeneration for the same CPU and duplicates the distribution; a server-side Distant
 > Horizons additionally fills the console with `[SharedApi] No DH level provided ...` during
-> `/cslod dhpush`. From 3.18.1 the server prints a red ERROR banner when it finds one. Clients only --
+> `/csclient inject_dh`. From 3.18.1 the server prints a red ERROR banner when it finds one. Clients only --
 > see [Supported renderers](Supported-Renderers#do-not-run-a-renderer-on-the-server).
 
 ---
@@ -87,11 +87,43 @@ continues next time; raising the radius asks for more and starts it again.
 |---|---|---|---|
 | `lodEnabled` | `lod-enabled` | `auto` | `auto` / `true` / `false`. `auto` turns LOD on when a renderer is present. |
 | `lodDhOverride` | -- | `false` | **Mod only.** Force the Distant Horizons path even when detection says otherwise. |
-| `throttleMaxLodQueue` | `throttle-max-lod-queue` | `512` | 16 - 100000. Backpressure on the LOD write queue. |
+| `throttleMaxLodQueue` | `throttle-max-lod-queue` | `512` | 16 - 100000. The depth at which the LOD governor engages. |
+| `throttleLodDrainTo` | `throttle-lod-drain-to` | **`0`** | 0 is off. Above 0, stop generating until the renderer drains to this depth. The one below. |
 | `lodIndexBudgetMb` | `lod-index-budget-mb` | **`2048`** | The one below. |
 | `lodBackchannelPort` | `lod-backchannel-port` | `0` | 0 derives `game port + 1`. |
 | `lodBackchannelBindAddress` | `lod-backchannel-bind-address` | empty | Empty follows the game's bind. |
 | `lodBackchannelHost` | `lod-backchannel-host` | empty | Empty lets each client use the address it connected to. |
+
+---
+
+### `throttleLodDrainTo` -- leave this at 0 unless you have measured your own machine
+
+**Default `0`, meaning off.** New in 4.0.0.
+
+Chunksmith watches how much LOD work the renderer still has queued, because voxy's ingest queue is
+unbounded and never reports that it is saturated -- nothing pushes back on us, so we have to look.
+
+What it does when that queue gets too deep is what this setting chooses:
+
+- **`0` -- a governor, and the behaviour of every release before 4.0.0.** Dispatch is reduced by one,
+  at most once per interval, never below one. It never stops, so generation and the renderer keep
+  running together. On a machine with cores to spare this is the right answer.
+- **Above `0` -- a barrier.** Stop dispatching entirely and let the renderer drain to that depth
+  before resuming. Alternating rather than competing should win when there are no spare cores, which
+  is the case that prompted this.
+
+**The measurement argues against turning it on.** On a four-core client with voxy, the barrier ran
+about **11% slower** than the governor, and it did not change how often the run paused -- the gap
+between progress reports was the same shape in both. It costs throughput and buys no smoothness.
+
+There is a second reason to leave it alone: on that same machine the queue never came close to
+`throttleMaxLodQueue` in the first place. It peaked around **46** against a default of **512**, which
+means neither the barrier nor the governor ever ran at all. Before changing either number, look at
+what your own machine actually does -- **`/csclient status` reports the renderer queue depth**, which
+is the number both settings are measured against.
+
+If you do turn it on, the value must sit below `throttleMaxLodQueue` or the barrier releases the
+instant it engages; it is clamped rather than refused, and the clamp is logged.
 
 ---
 

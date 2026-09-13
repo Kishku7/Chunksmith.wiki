@@ -4,14 +4,14 @@ File: **`config/chunksmith-lod.properties`**, on the player's machine, written w
 defaults and comments the first time you join a Chunksmith server.
 
 This file only exists on a **client**. A dedicated server never touches it, and there is no server
-setting that corresponds to either of these -- they are yours, not the operator's.
+setting that corresponds to any of these -- they are yours, not the operator's.
 
-Both apply in **single-player and multiplayer**, for different reasons. In single-player the client
+They apply in **single-player and multiplayer**, for different reasons. In single-player the client
 half is what hands your own renderer its data; in multiplayer it also governs the download from the
-server. See [Commands](Commands#cslod----your-own-client) for which commands are yours to use where.
+server. See [Commands](Commands#csclient----your-own-client) for which commands are yours to use where.
 
-Both settings are also reachable with **`/cslod set <name> <value>`**, which applies the
-value to the running game and saves the file.
+Every setting here is also reachable with **`/csclient set <name> <value>`**, which applies the
+value to the running game and saves the file. `/csclient status` shows them all in force.
 
 ---
 
@@ -47,8 +47,29 @@ voxy's storage and Distant Horizons' sqlite belong to them, and nothing Chunksmi
 says "this was reset" -- so our record honestly describes data that is gone, and we skip it
 forever.
 
-Set this true, join once, set it back. `/cslod set reinject-on-join true` does it without
+Set this true, join once, set it back. `/csclient set reinject-on-join true` does it without
 leaving the game. Deleting the `.injected` files next to your LOD store has the same effect.
 
 Anything that is not literally `true` is read as false, so a misspelling cannot quietly
 turn a one-shot recovery switch into permanent behaviour.
+
+## `max-disk-mb`
+
+**Default `0`, which means no cap.** Added in 4.0.0.
+
+The most LOD Chunksmith will keep on disk for one world, in megabytes.
+
+Until 4.0.0 there was no client-side limit at all. How much a client wrote was decided entirely by
+the **server's** index budget -- a number you cannot see, are never told, and have no say in. An
+operator who raises it, or sets it to unlimited, raises it for everyone who connects. This setting is
+your own ceiling, independent of theirs.
+
+Nearest terrain is kept first, so what you give up is the far edge of the horizon rather than the
+ground around you.
+
+**Declining regions does not cost you a permanent re-download loop.** That is the part that makes a
+cap workable at all. The summary the client and server compare is an XOR aggregate, which is its own
+inverse, so the regions you declined fold back out of the server's number exactly and your client
+settles at "I have everything I intend to have" instead of believing it is out of sync forever.
+
+`/csclient status` reports the size actually on disk, so you can see the ceiling working.

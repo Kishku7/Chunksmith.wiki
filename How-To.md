@@ -93,7 +93,7 @@ up first.** Trim deletes.
    present.
 3. The terrain reaches the renderer as it is generated.
 
-If nothing appears, `/cslod status` says whether a renderer was detected at all. If it was not, check
+If nothing appears, `/csclient status` says whether a renderer was detected at all. If it was not, check
 [Supported renderers](Supported-Renderers) -- the commonest causes are a renderer that has no build
 for your loader and Minecraft version, and voxy refusing to load because its exact Sodium pin is not
 met.
@@ -134,7 +134,7 @@ reach it:
 /cs set lodBackchannelBindAddress 0.0.0.0
 ```
 
-**3. Can the client actually reach it?** `/cslod status` on the client. If the port was
+**3. Can the client actually reach it?** `/csclient status` on the client. If the port was
 advertised but unreachable, the client says so and falls back. Check the firewall, and
 check that your host has actually opened that port -- many hosts open only the game port.
 
@@ -153,7 +153,7 @@ means nothing arrives at all. See [Plugin vs mod](Plugin-vs-Mod).
 **6. Is a renderer installed on the server?** Take it off. From 3.18.1 the server tells you
 so in red at startup, so check the top of the log. A renderer is not part of the path that
 gets LOD to a player, and a server-side Distant Horizons makes the diagnosis harder besides:
-`/cslod dhpush` at the console then talks to the *server's* DH instead of anybody's client,
+`/csclient inject_dh` at the console then talks to the *server's* DH instead of anybody's client,
 and buries the log in `[SharedApi] No DH level provided ...`. Renderers go on clients only --
 [Supported renderers](Supported-Renderers#do-not-run-a-renderer-on-the-server).
 
@@ -184,10 +184,29 @@ that is gone.
 On the **client**:
 
 ```
-/cslod set reinject-on-join true
+/csclient set reinject-on-join true
 ```
 
 Join once, then set it back to `false`.
+
+**Use `reinject-on-join` first -- it is the cheap fix.** Chunksmith still has the LOD data; only its
+record of what it handed over is wrong. Re-sending costs nothing but time on your own machine.
+
+If the client's own store is the thing that is wrong -- wrong world, corrupted, or you simply want a
+clean slate -- there is now:
+
+```
+/csclient reset
+```
+
+That deletes this world's client store, clears the injected-region bookkeeping, and redoes the
+handshake without a relog, so everything is downloaded again from scratch. It is the heavier option:
+on a server with a large pregenerated store you are re-downloading all of it.
+
+**Neither command can clear the renderer's own database.** voxy's storage and Distant Horizons'
+sqlite belong to them and Chunksmith does not touch them by design, so a world that was regenerated
+server-side may still draw its old terrain out of the renderer's copy. `/csclient reset` says so when
+it runs. Clearing that is a job for the renderer's own tools.
 
 ## Make a change stick without restarting
 

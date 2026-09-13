@@ -18,7 +18,7 @@ Note the mod's path is a **directory**: `config/chunksmith/config.json`, not
 ## How the files are read
 
 **Everything can also be set in-game.** Every setting in every file has a command that
-changes it -- `/cs set <name> <value>` for the server files, `/cslod set <name> <value>`
+changes it -- `/cs set <name> <value>` for the server files, `/csclient set <name> <value>`
 for the client one. That is a deliberate rule, not a coincidence: a setting you can only
 change by editing a file and restarting is not a setting you can use on a running server.
 The command applies the value immediately *and* rewrites the file, so the two can never

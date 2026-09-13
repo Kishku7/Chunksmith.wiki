@@ -16,16 +16,29 @@ The three are not identical. A handful of settings exist only on the mod, becaus
 thing they control does not exist on a Bukkit server. That is written down in full on
 **[Plugin vs mod](Plugin-vs-Mod)** rather than left for you to discover.
 
+> ### Updating to 4.0.0
+>
+> **`/cslod` is gone.** Commands are now grouped by who can run them: server work stays on `/cs`
+> (with the server's LOD store under `/cs lod`), and everything that belongs to your own client
+> moved to a new `/csclient`. The full mapping is on **[Commands](Commands#what-moved-in-400)**.
+>
+> **Update the server and the client together.** 4.0.0 changed the LOD wire protocol, and a mixed
+> 3.x/4.x pair turns LOD off in both directions -- everything else keeps working, but distant
+> terrain stops arriving. A launcher will offer 4.0.0 to anyone on 3.x, so it is possible to be
+> updated into that mismatch without touching the server. Both sides now say so plainly when it
+> happens.
+
 ## Start here
 
 - **[Configuration](Configuration)** -- where the files live, how they are read, what
   happens when you edit one by hand.
 - **[Server settings](Server-Settings)** -- every key, its default, its range, and what it
   actually does.
-- **[Client LOD settings](Client-LOD-Settings)** -- the two settings on the player's side.
+- **[Client LOD settings](Client-LOD-Settings)** -- the settings on the player's side, including
+  `max-disk-mb`, your own ceiling on how much LOD is kept on disk.
 - **[World-enter pregen](World-Enter-Pregen)** -- your single-player world pre-generates itself
   before you start playing it, with a progress screen and a button to go in early. On by default.
-- **[Commands](Commands)** -- `/cs` and `/cslod`, and **which of them you can use** in
+- **[Commands](Commands)** -- `/cs` and `/csclient`, and **which of them you can use** in
   single-player, on your own server, or on somebody else's.
 - **[Supported renderers](Supported-Renderers)** -- Distant Horizons, voxy, and the voxy forks;
   what works on which loader, what conflicts, and how to get another one supported.

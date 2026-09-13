@@ -34,7 +34,7 @@ alpha. "DH stable" is not a thing you can pin to.
   an LOD cell for). **There has never been an upstream voxy build for 1.20.1 or 1.21.1.**
 
 voxy is fed live while Chunksmith pregenerates, and can also be replayed afterwards with
-`/cslod inject` -- so you can pregenerate today, install voxy next month, and get your LODs without
+`/csclient inject_voxy` -- so you can pregenerate today, install voxy next month, and get your LODs without
 regenerating anything.
 
 **voxy pins an exact Sodium version and will not load without it.** This catches people out more than
@@ -96,7 +96,7 @@ limitation Chunksmith chose.
 | **Fabric 26.x** | yes | yes |
 | **NeoForge 26.x** | yes | no fork exists |
 
-`/cslod status` tells you what your install can actually feed. It distinguishes "voxy: no build for
+`/csclient status` tells you what your install can actually feed. It distinguishes "voxy: no build for
 this loader/MC" from "voxy is not installed", which is usually the question you are really asking.
 
 ---
@@ -136,7 +136,7 @@ costs you three things:
   on the same box, one of which nobody is waiting on.
 - **Duplicated distribution.** DH will also push LODs to every DH client, on top of what Chunksmith
   is already sending them. Duplicated effort rather than breakage, but there is no reason for it.
-- **A console you cannot read.** `/cslod dhpush` typed at a server console addresses the *server's*
+- **A console you cannot read.** `/csclient inject_dh` typed at a server console addresses the *server's*
   DH, not any player's, and on a server-side DH with no level loaded it prints DH's own
   `[SharedApi] No DH level provided by the ... ServerLevelWrapper` warning over and over, burying
   the progress lines you were watching for. This is a real report -- mod_support #27 -- and removing
@@ -144,7 +144,7 @@ costs you three things:
 
 Nothing breaks if you leave it installed -- Chunksmith keeps running and the ERROR banner says so
 in as many words, because red otherwise reads as a crash. It just costs you generation speed and log
-noise to no purpose. `/cslod dhpush` is a **client** command; see [Commands](Commands).
+noise to no purpose. `/csclient inject_dh` is a **client** command; see [Commands](Commands).
 
 One caveat found while testing this: **Distant Horizons and Sodium together on a dedicated server
 stop it starting at all.** DH's server entrypoint calls a native file dialog while checking mod

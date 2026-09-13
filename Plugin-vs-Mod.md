@@ -67,8 +67,11 @@ The two are versioned differently, which occasionally confuses a download.
 
 ## Folia
 
-Folia is **no longer a supported or tested platform**. Existing jars that declare
-`folia-supported` keep working for now; the flag and the runtime branches come out in a
-later release. Plugin testing is on **Paper**. A platform that cannot be tested is an
+Folia is **not supported, and from 4.0.0 the plugin will not load on it at all**.
+`folia-supported` is gone from `plugin.yml`, so Folia refuses the jar rather than running a
+platform nothing tests. Plugin jars from 3.x still declare the flag and still load there.
+The Folia runtime branches remain in the tree and come out separately -- removing them means
+moving three build cells off `folia-api` and unwinding the JVM-version workarounds it forces,
+which is its own change. Plugin testing is on **Paper**. A platform that cannot be tested is an
 unverifiable claim, and the project would rather drop the claim than make one it cannot
 stand behind.
