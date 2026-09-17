@@ -117,6 +117,22 @@ client fetches what is in range and hands it to the renderer.
 
 ## Multiplayer LOD is not arriving
 
+**From 4.3.0 the server will usually tell you first.** If a player is connected, a download
+credential has been issued, and yet the backchannel has served nothing *and* rejected nothing, then
+no request ever reached it -- which is a different thing from a permissions or token problem, and
+the server can tell the difference on its own. It now says so in chat, to that player, once every
+ten minutes rather than every time. The message names the port and what to do about it.
+
+Read the consequence sentence carefully, because it differs by platform:
+
+- **On the mod**, LOD falls back to the game connection. It still arrives, just slowly -- which is
+  exactly why "terrain I have walked appears and nothing else does" is the classic symptom.
+- **On the plugin there is no fallback.** An unreachable backchannel means no LOD at all.
+
+> This message exists because the startup line that already names the port has been missed by three
+> separate operators in a row. It was never absent -- it was one INFO line in a modded server's boot
+> spam. A diagnosis at the moment of failure beats a line nobody read at boot.
+
 Work down this list; each step rules out one thing.
 
 **1. Is the backchannel bound?** `/cs status` on the server. If it says it could not bind,

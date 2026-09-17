@@ -31,7 +31,9 @@ A full screen -- the world is deliberately not shown behind it -- with:
 
 - a bar filling towards your configured radius,
 - the percentage and the number of chunks generated so far,
-- **an estimate of the time remaining**, in plain language, which settles as it learns the real rate,
+- **an estimate of the time remaining**, in plain language, which settles as it learns the real rate
+  (before 4.3.0 it could swing by an hour between redraws -- it was re-measuring many times a second
+  off a fraction of a second of history, so the "rate" was whichever side of a burst it caught),
 - and an **Enter World Now** button.
 
 ### "Enter World Now" does not cancel anything
@@ -57,6 +59,11 @@ Three cases, so nothing is surprising:
 | Let it finish | Straight into the world. It will not run again. |
 | Pressed **Enter World Now** part-way | It **continues** where it stopped. Leaving early records nothing. |
 | Raised `worldEnterPregenRadius` | It runs again, for the part you have not generated yet. |
+| Changed `worldEnterPregenCenter` | It runs again, for whatever the new area does not already cover. |
+
+The last row is the reason the finished-run record stores the centre as well as the radius. A world
+recorded as done at one centre is only *still* done if the area you are now asking for fits inside
+what was actually generated -- so moving the centre is noticed instead of being ignored forever.
 
 If you ever want a finished world to run it again, delete `worldenter-done.json` from the
 `chunksmith` folder inside that world's save.
@@ -65,12 +72,13 @@ If you ever want a finished world to run it again, delete `worldenter-done.json`
 
 ## Settings
 
-Both live in `config/chunksmith/config.json`, and both can be set with `/cs set`.
+They all live in `config/chunksmith/config.json`, and they can all be set with `/cs set`.
 
 | Setting | Default | What it does |
 |---|---|---|
 | `worldEnterPregen` | `true` | On or off. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | How far out to generate, in blocks. 128 - 32768. |
+| `worldEnterPregenCenter` | `origin` | Where to generate *around*. `origin`, `spawn`, or `x,z`. |
 
 **Why 4096 by default.** It matches what Distant Horizons and voxy draw straight out of the box, so
 the view you get is the view those renderers can actually show you. A smaller radius finishes sooner
@@ -78,6 +86,35 @@ and shows you less.
 
 Roughly 205,000 chunks live inside a 4096-block circle, so the first run on a fresh world is not
 quick. That is what the button is for.
+
+### `worldEnterPregenCenter` -- where the radius is measured from
+
+Until 4.3.0 this was always `0, 0`, whatever your world looked like. If something had moved your
+spawn -- a datapack, a world preset, another mod, or you with `/setworldspawn` -- you waited behind
+the progress screen while terrain nobody was going to stand on was built, and the ground you
+actually spawned on got generated on foot afterwards anyway.
+
+| Value | Means |
+|---|---|
+| `origin` | `0, 0`. The default, and what every existing world already did. |
+| `spawn` | The world's spawn point, read when the run starts. |
+| `x,z` | Exactly there, e.g. `512,-64`. |
+
+```
+/cs set worldEnterPregenCenter spawn
+/cs set worldEnterPregenCenter origin
+/cs set worldEnterPregenCenter "512,-64"
+```
+
+> **The coordinate form needs quotes in a command.** `/cs set worldEnterPregenCenter 512,-64` will
+> not parse -- an unquoted command argument cannot contain a comma. `origin` and `spawn` need no
+> quotes, and **the config file takes the bare form either way**:
+> `"worldEnterPregenCenter": "512,-64"`. A value it cannot read is refused outright and the old one
+> is kept, so a typo never leaves you with a setting you did not choose.
+
+**`spawn` is read once, when the run starts.** Moving spawn afterwards does not move a run that is
+already going; it changes where the *next* one is centred -- and per the table above, that is enough
+to make a finished world generate the part it now needs.
 
 ---
 

@@ -76,10 +76,19 @@ are accepted and ignored there, and the plugin does not have them at all.
 |---|---|---|---|
 | `worldEnterPregen` | `true` | | On by default. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | 128 - 32768 | How far out to generate, in blocks. |
+| `worldEnterPregenCenter` | `origin` | `origin` / `spawn` / `x,z` | Where the radius is measured from. |
+
+`worldEnterPregenCenter` is new in 4.3.0; before that it was always `0, 0`, so a world whose spawn
+had been moved pre-generated the wrong part of itself. `spawn` follows the world's spawn point, read
+when the run starts. **In a command the coordinate form needs quotes** --
+`/cs set worldEnterPregenCenter "512,-64"` -- because an unquoted command argument cannot contain a
+comma; the config file takes the bare form either way.
 
 **A world that finishes is never pre-generated again** -- the completion is recorded beside
-the world data. Leaving early with **Enter World Now** records nothing, so that world simply
-continues next time; raising the radius asks for more and starts it again.
+the world data, and it records the CENTRE as well as the radius. Leaving early with **Enter World
+Now** records nothing, so that world simply continues next time; raising the radius, or moving the
+centre so the area you want no longer fits inside what was generated, asks for more and starts it
+again.
 
 ## LOD
 
