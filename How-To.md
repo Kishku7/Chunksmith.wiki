@@ -55,6 +55,34 @@ from taking the server down.
 `throttleMaxHeapPercent` (default 85) and give the server more heap; a pregen touches a lot
 of chunks and a cramped heap spends its time in GC.
 
+## Keep a huge LOD pregen off the disk
+
+New in 4.4.0. Distant terrain only needs its LOD, not the chunk itself, so you can pregenerate far
+out without storing the far-out world:
+
+```
+/cs radius 32000
+/cs horizon 4000
+/cs start
+```
+
+Inside 4000 blocks Chunksmith pregenerates and saves as usual. Past it, each chunk is generated, its
+LOD is stored, and the chunk is thrown away. Players still see the whole area at distance, in
+single-player and on a server -- they download the LOD exactly as before.
+
+- Two extra chunks past the horizon are still saved, so trees and lakes on the line are not cut in half.
+- A chunk a player goes near is always saved, so nobody's build can disappear.
+- Run the same pregen again and the ring is skipped: the LOD store says it is done.
+- When someone does travel out there, the terrain is generated then, from the same seed. If you change
+  worldgen mods or the Minecraft version in between, it will not match the LOD they saw.
+- The LOD store (`chunksmith/lod/`) is the only copy of that ring. Do not delete it unless you want to
+  pregenerate it again.
+- Not available with Moonrise installed, or with C2ME's `gcFreeChunkSerializer` turned on; the command
+  tells you so and nothing is generated. On Paper, fully generated chunks are dropped, but Paper still
+  writes some partly generated chunks around the edges.
+
+`/cs horizon off` turns it off. `/cs status` shows how many chunks it has kept off the disk.
+
 ## Re-generate chunks that already exist
 
 By default Chunksmith skips chunks that are already generated -- it reads the status out of

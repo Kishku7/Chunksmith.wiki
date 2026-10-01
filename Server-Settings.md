@@ -77,6 +77,7 @@ are accepted and ignored there, and the plugin does not have them at all.
 | `worldEnterPregen` | `true` | | On by default. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | 128 - 32768 | How far out to generate, in blocks. |
 | `worldEnterPregenCenter` | `origin` | `origin` / `spawn` / `x,z` | Where the radius is measured from. |
+| `worldEnterLodHorizon` | `0` | 0 - 32768 | LOD horizon for the world-enter pre-gen, in blocks (4.4.0). Past it, chunks are built for LOD only and not saved. `0` is off. |
 
 `worldEnterPregenCenter` is new in 4.3.0; before that it was always `0, 0`, so a world whose spawn
 had been moved pre-generated the wrong part of itself. `spawn` follows the world's spawn point, read

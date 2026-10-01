@@ -51,6 +51,7 @@ then start it.
 | `/cs corners <x1> <z1> <x2> <z2>` | Select by two corners instead of centre + radius |
 | `/cs selection` | Show what you have selected so far |
 | `/cs worldborder` | Use the world border as the selection |
+| `/cs horizon <r>` / `/cs horizon off` | **LOD horizon (4.4.0).** Past this radius, chunks are generated for their LOD only and not saved -- see [How to](How-To#keep-a-huge-lod-pregen-off-the-disk). Bare `/cs horizon` shows the current value |
 
 ## `/cs` -- running a task
 

@@ -79,6 +79,7 @@ They all live in `config/chunksmith/config.json`, and they can all be set with `
 | `worldEnterPregen` | `true` | On or off. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | How far out to generate, in blocks. 128 - 32768. |
 | `worldEnterPregenCenter` | `origin` | Where to generate *around*. `origin`, `spawn`, or `x,z`. |
+| `worldEnterLodHorizon` | `0` | Past this many blocks, build LOD only and do not save the chunks (4.4.0). `0` is off. If it cannot run here, the pre-gen runs without it and says so in the log. |
 
 **Why 4096 by default.** It matches what Distant Horizons and voxy draw straight out of the box, so
 the view you get is the view those renderers can actually show you. A smaller radius finishes sooner
