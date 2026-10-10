@@ -29,6 +29,11 @@ Chunksmith normally asks for new terrain when you have travelled half a region; 
 who does not travel would otherwise never pick up terrain from a pregen that is still
 running behind them. This poll is what extends their horizon without a relog.
 
+From 4.5.0 the server does not wait to be asked: while a pregen is filling its store, it sends
+connected players that same "has it changed?" answer itself, at most about once a minute, and
+their client fetches only the difference. This works for any 4.x client -- only the server needs
+4.5.0. The poll is now the backstop, so there is rarely a reason to lower it.
+
 The 30-second floor is enforced **in code**, not in the file: a smaller number in the file
 is clamped on read, and the log says so. One poll is one directory listing plus one stat
 per in-range region, so at 30 seconds a hundred clients cost the server roughly three of
