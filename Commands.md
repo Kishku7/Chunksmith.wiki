@@ -72,7 +72,7 @@ one player's renderer is doing.
 
 | Command | What it does | Useful when |
 |---|---|---|
-| `/cs lod status` | The server's LOD store: dimension, store path, region count and size on disk, the backchannel, and the world id | Checking that the server actually has LOD to serve, and on which port |
+| `/cs lod status` | The server's LOD store: dimension, store path, region count and size on disk, the backchannel, how many explored chunks were added (4.6.0), and the world id | Checking that the server actually has LOD to serve, and on which port |
 | `/cs lod token <player>` | Show a player's backchannel credential state | A specific player's downloads are failing |
 
 On the Paper/Spigot plugin these work too, and status is reported **per world** rather than per

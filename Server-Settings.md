@@ -98,12 +98,31 @@ again.
 |---|---|---|---|
 | `lodEnabled` | `lod-enabled` | `auto` | `auto` / `true` / `false`. `auto` turns LOD on when a renderer is present. |
 | `lodDhOverride` | -- | `false` | **Mod only.** Force the Distant Horizons path even when detection says otherwise. |
+| `lodFromExploredChunks` | `lod-from-explored-chunks` | `true` | **New in 4.6.0.** Add the chunks players explore to the LOD store, not only what a pregen made. The one below. |
 | `throttleMaxLodQueue` | `throttle-max-lod-queue` | `512` | 16 - 100000. The depth at which the LOD governor engages. |
 | `throttleLodDrainTo` | `throttle-lod-drain-to` | **`0`** | 0 is off. Above 0, stop generating until the renderer drains to this depth. The one below. |
 | `lodIndexBudgetMb` | `lod-index-budget-mb` | **`2048`** | The one below. |
 | `lodBackchannelPort` | `lod-backchannel-port` | `0` | 0 derives `game port + 1`. |
 | `lodBackchannelBindAddress` | `lod-backchannel-bind-address` | empty | Empty follows the game's bind. |
 | `lodBackchannelHost` | `lod-backchannel-host` | empty | Empty lets each client use the address it connected to. |
+
+---
+
+### `lodFromExploredChunks` -- LOD for where players have been
+
+**Default `true`.** New in 4.6.0. Before it, only a pregen wrote the LOD store, so ground a player explored
+past the pregenerated area stayed blank in everyone's distant view. Now every fully generated chunk is
+added the first time it is saved or unloaded (Bukkit/Paper: when it unloads), and
+players already connected get it within about a minute -- no relog.
+
+- Chunks already in the store are skipped, so a pregenerated area costs nothing extra.
+- It costs roughly what a pregen costs per chunk, about 5 KB of disk each, and only once per chunk.
+- `/cs lod status` shows `explored: N chunks added since start, M already in the store`.
+- Works with C2ME (it unloads chunks its own way; Chunksmith catches them as they leave).
+- **Not covered:** Moonrise, which replaces the whole chunk system. There a pregen is still the way to
+  cover ground.
+- Turn it off with `/cs set lodFromExploredChunks false` (`lod-from-explored-chunks: false` in
+  `config.yml` on Bukkit/Paper).
 
 ---
 
