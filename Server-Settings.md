@@ -99,6 +99,7 @@ again.
 | `lodEnabled` | `lod-enabled` | `auto` | `auto` / `true` / `false`. `auto` turns LOD on when a renderer is present. |
 | `lodDhOverride` | -- | `false` | **Mod only.** Force the Distant Horizons path even when detection says otherwise. |
 | `lodFromExploredChunks` | `lod-from-explored-chunks` | `true` | **New in 4.6.0.** Add the chunks players explore to the LOD store, not only what a pregen made. The one below. |
+| `lodBackgroundSend` | `lod-background-send` | `true` | **New in 4.7.0.** Once a client has everything its renderer draws, keep sending it the LOD beyond that, nearest first. The one below. |
 | `throttleMaxLodQueue` | `throttle-max-lod-queue` | `512` | 16 - 100000. The depth at which the LOD governor engages. |
 | `throttleLodDrainTo` | `throttle-lod-drain-to` | **`0`** | 0 is off. Above 0, stop generating until the renderer drains to this depth. The one below. |
 | `lodIndexBudgetMb` | `lod-index-budget-mb` | **`2048`** | The one below. |
@@ -123,6 +124,24 @@ players already connected get it within about a minute -- no relog.
   cover ground.
 - Turn it off with `/cs set lodFromExploredChunks false` (`lod-from-explored-chunks: false` in
   `config.yml` on Bukkit/Paper).
+
+---
+
+### `lodBackgroundSend` -- the rest of the LOD, after what you need now
+
+**Default `true`.** New in 4.7.0. A client asks for the LOD within the distance its renderer draws, around where
+it stands, and that is served first, exactly as before. Without this, a player who joined and stood still
+never received the rest of the store, and one who moved got new ground only after walking half a region.
+
+With it on, every time a client that has finished downloading checks in (the client's `sync-interval-seconds`,
+60 s by default), the server doubles the distance it serves that player, nearest first, until it reaches
+16384 blocks. The next ring is only sent when the client is idle, so it never competes with the first download.
+
+- It costs the player disk for LOD they would not otherwise have had, up to whatever the store holds within
+  16384 blocks. A client's own disk cap (`/csclient`) still applies.
+- One answer lists at most the 4096 nearest regions, so a very large store is not sent in full.
+- Turn it off with `/cs set lodBackgroundSend false` (`lod-background-send: false` in `config.yml` on
+  Bukkit/Paper) to serve only the area a client's renderer draws around where it stands.
 
 ---
 
