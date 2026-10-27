@@ -77,6 +77,8 @@ are accepted and ignored there, and the plugin does not have them at all.
 | `worldEnterPregen` | `true` | | On by default. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | 128 - 32768 | How far out to generate, in blocks. |
 | `worldEnterPregenCenter` | `auto` | `auto` / `origin` / `spawn` / `x,z` | Where the radius is measured from. |
+| `worldEnterPregenShape` | `circle` | `circle` / `square` / `diamond` / `hexagon` / `pentagon` / `triangle` / `star` | The outline to generate, centred on the same point as the radius (4.8.0). A finished square also counts as a finished circle; a finished circle does not count as a square. |
+| `worldEnterPregenDimensions` | `overworld` | `overworld` / `nether` / `end`, a comma list, or `all` | Which dimensions to generate (4.8.0). They run one after another behind one screen; each keeps its own finished record. The Nether and End are centred on 0, 0. |
 | `worldEnterLodHorizon` | `0` | 0 - 32768 | LOD horizon for the world-enter pre-gen, in blocks (4.4.0). Past it, chunks are built for LOD only and not saved. `0` is off. |
 
 `worldEnterPregenCenter` is new in 4.3.0; before that it was always `0, 0`, so a world whose spawn

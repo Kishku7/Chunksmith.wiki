@@ -60,6 +60,8 @@ Three cases, so nothing is surprising:
 | Pressed **Enter World Now** part-way | It **continues** where it stopped. Leaving early records nothing. |
 | Raised `worldEnterPregenRadius` | It runs again, for the part you have not generated yet. |
 | Changed `worldEnterPregenCenter` | It runs again, for whatever the new area does not already cover. |
+| Changed `worldEnterPregenShape` | It runs again unless the finished shape already covers the new one (a finished square covers a circle). |
+| Added a dimension to `worldEnterPregenDimensions` | It runs only the dimensions not yet finished. |
 
 The last row is the reason the finished-run record stores the centre as well as the radius. A world
 recorded as done at one centre is only *still* done if the area you are now asking for fits inside
@@ -79,6 +81,8 @@ They all live in `config/chunksmith/config.json`, and they can all be set with `
 | `worldEnterPregen` | `true` | On or off. Off means worlds open the way they always did. |
 | `worldEnterPregenRadius` | `4096` | How far out to generate, in blocks. 128 - 32768. |
 | `worldEnterPregenCenter` | `auto` | Where to generate *around*. `auto`, `origin`, `spawn`, or `x,z`. |
+| `worldEnterPregenShape` | `circle` | The outline to generate, centred on the same point as the radius (4.8.0). A finished square also counts as a finished circle; a finished circle does not count as a square. |
+| `worldEnterPregenDimensions` | `overworld` | Which dimensions to generate (4.8.0). They run one after another behind one screen; each keeps its own finished record. The Nether and End are centred on 0, 0. |
 | `worldEnterLodHorizon` | `0` | Past this many blocks, build LOD only and do not save the chunks (4.4.0). `0` is off. If it cannot run here, the pre-gen runs without it and says so in the log. |
 
 **Why 4096 by default.** It matches what Distant Horizons and voxy draw straight out of the box, so
