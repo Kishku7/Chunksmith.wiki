@@ -101,6 +101,7 @@ again.
 | `lodEnabled` | `lod-enabled` | `auto` | `auto` / `true` / `false`. `auto` turns LOD on when a renderer is present. |
 | `lodDhOverride` | -- | `false` | **Mod only.** Force the Distant Horizons path even when detection says otherwise. |
 | `lodFromExploredChunks` | `lod-from-explored-chunks` | `true` | **New in 4.6.0.** Add the chunks players explore to the LOD store, not only what a pregen made. The one below. |
+| `lodExcludedDimensions` | `lod-excluded-dimensions` | `none` | **New in 5.1.0.** Dimensions to build no LOD data for. The one below. |
 | `lodBackgroundSend` | `lod-background-send` | `true` | **New in 4.7.0.** Once a client has everything its renderer draws, keep sending it the LOD beyond that, nearest first. The one below. |
 | `throttleMaxLodQueue` | `throttle-max-lod-queue` | `512` | 16 - 100000. The depth at which the LOD governor engages. |
 | `throttleLodDrainTo` | `throttle-lod-drain-to` | **`0`** | 0 is off. Above 0, stop generating until the renderer drains to this depth. The one below. |
@@ -110,6 +111,28 @@ again.
 | `lodBackchannelHost` | `lod-backchannel-host` | empty | Empty lets each client use the address it connected to. |
 
 ---
+
+### `lodExcludedDimensions` -- no LOD for a dimension
+
+**Default `none`.** New in 5.1.0. Chunksmith builds no LOD data for a listed dimension, either from a pregen or from
+chunks players explore. The chunks themselves still pregenerate as usual.
+
+```
+/cs set lodExcludedDimensions the_end
+/cs set lodExcludedDimensions "nether,end"
+/cs set lodExcludedDimensions "twilightforest:twilight_forest"
+/cs set lodExcludedDimensions none
+```
+
+- `overworld`, `nether` and `end` work for the vanilla dimensions. Other dimensions use their full id.
+- A list, or an id with a colon, needs quotes. Do not put spaces in it.
+- LOD already stored for a dimension is kept and still sent to players. To remove it, stand in that
+  dimension and run `/cs lod reset`.
+- A LOD horizon pregen (`/cs horizon`) will not run in a listed dimension.
+- `/cs lod status` shows when a dimension is excluded.
+- This covers what Chunksmith builds. Distant Horizons can still generate its own distant terrain.
+- After you take a dimension off the list, running the same pregen again adds the missing LOD on the mod.
+  On Bukkit/Paper a re-run skips existing chunks; they get LOD as players explore them.
 
 ### `lodFromExploredChunks` -- LOD for where players have been
 
