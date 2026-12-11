@@ -41,6 +41,9 @@ data. That is what `/csclient` is for.
 Chunksmith generates a **shape**, centred somewhere, out to a **radius**. Build the selection up,
 then start it.
 
+Distances (centre, radius, corners, horizon) are in **blocks**. Add a letter for another unit: `c` chunks (16 blocks),
+`r` regions (512 blocks) or `k` thousands of blocks, so `/cs radius 100c` is 1600 blocks.
+
 | Command | What it does |
 |---|---|
 | `/cs world <world>` | Which world to work in |
